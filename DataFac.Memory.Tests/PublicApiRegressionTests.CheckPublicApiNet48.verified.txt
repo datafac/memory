@@ -1,5 +1,18 @@
 ﻿namespace DataFac.Memory
 {
+    public readonly struct Bits16 : System.IEquatable<DataFac.Memory.Bits16>
+    {
+        public Bits16(ushort data) { }
+        public ushort Data { get; }
+        public bool Equals(DataFac.Memory.Bits16 other) { }
+        public override bool Equals(object? obj) { }
+        public bool GetBit(int index) { }
+        public override int GetHashCode() { }
+        public DataFac.Memory.Bits16 SetBit(int index, bool value) { }
+        public override string ToString() { }
+        public static bool operator !=(DataFac.Memory.Bits16 left, DataFac.Memory.Bits16 right) { }
+        public static bool operator ==(DataFac.Memory.Bits16 left, DataFac.Memory.Bits16 right) { }
+    }
     public readonly struct Bits32 : System.IEquatable<DataFac.Memory.Bits32>
     {
         public Bits32(uint data) { }

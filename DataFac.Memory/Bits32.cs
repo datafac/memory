@@ -18,7 +18,7 @@ public readonly struct Bits32 : IEquatable<Bits32>
     /// <summary>
     /// Bits data stored as a 32-bit unsigned integer. Each bit can be accessed or modified using the GetBit and SetBit methods.
     /// </summary>
-    public uint Data => _data;
+    public UInt32 Data => _data;
 
     /// <summary>
     /// Constructs an instance from an 32-bit unsigned integer.
@@ -36,7 +36,7 @@ public readonly struct Bits32 : IEquatable<Bits32>
     public override int GetHashCode() => HashCode.Combine(_data);
 
     /// <inheritdoc />
-    public override string ToString() => $"0x{_data:X8}";
+    public override string ToString() => $"0x{_data:X8}"; // 32 bits as hex
 
     /// <inheritdoc />
     public static bool operator ==(Bits32 left, Bits32 right) => left.Equals(right);
