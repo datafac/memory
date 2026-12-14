@@ -589,6 +589,12 @@
         public static float ReadFromSpan(System.ReadOnlySpan<byte> source) { }
         public static void WriteToSpan(System.Span<byte> target, in float input) { }
     }
+    public sealed class Codec_String_NE : DataFac.Memory.ISpanCodec<string?>
+    {
+        public Codec_String_NE() { }
+        public static string? ReadFromSpan(System.ReadOnlySpan<byte> source) { }
+        public static void WriteToSpan(System.Span<byte> target, in string? value) { }
+    }
     public sealed class Codec_UInt128_BE : DataFac.Memory.ISpanCodec<System.UInt128>
     {
         public Codec_UInt128_BE() { }
