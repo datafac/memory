@@ -25,10 +25,10 @@ namespace DataFac.Memory.Tests
         }
 
         [Theory]
-        [InlineData(-1, 255)]
-        [InlineData(0, 255)]
-        [InlineData(1, 255)]
-        [InlineData(254, 255)]
+        [InlineData(-1, 256)]
+        [InlineData(0, 256)]
+        [InlineData(1, 256)]
+        [InlineData(254, 256)]
         public void Roundtrip_String_Large(int valueLength, int bufferSize)
         {
             string? value = valueLength switch
@@ -44,9 +44,33 @@ namespace DataFac.Memory.Tests
         }
 
         [Theory]
+        [InlineData(255, 256)]
+        public void Roundtrip_String_Fails_EncodedValueTooLarge(int valueLength, int bufferSize)
+        {
+            string? value = valueLength switch
+            {
+                -1 => null,
+                0 => string.Empty,
+                _ => new string('A', valueLength)
+            };
+            Span<byte> buffer = stackalloc byte[bufferSize];
+            ArgumentException? ex = null;
+            try
+            {
+                Codec_String_NE.WriteToSpan(buffer, value);
+            }
+            catch (ArgumentException e)
+            {
+                ex = e;
+            }
+            ex.ShouldNotBeNull();
+            ex.Message.ShouldStartWith("Encoded value must be <= 254 bytes.");
+        }
+
+        [Theory]
         [InlineData(4, 4)]
         [InlineData(16, 16)]
-        [InlineData(255, 255)]
+        [InlineData(128, 128)]
         public void Roundtrip_String_Fails_OutputBufferTooSmall(int valueLength, int bufferSize)
         {
             string? value = valueLength switch
@@ -75,8 +99,8 @@ namespace DataFac.Memory.Tests
         }
 
         [Theory]
-        [InlineData("0123", 256, "04-30-31-32")]
-        public void Roundtrip_String_Fails_OutputBufferTooLarge(in String? value, int bufferSize, string expectedBytes)
+        [InlineData("0123", 257)]
+        public void Roundtrip_String_Fails_OutputBufferTooLarge(in String? value, int bufferSize)
         {
             Span<byte> buffer = stackalloc byte[bufferSize];
             ArgumentException? ex = null;
@@ -89,7 +113,7 @@ namespace DataFac.Memory.Tests
                 ex = e;
             }
             ex.ShouldNotBeNull();
-            ex.Message.ShouldStartWith("Length must be < 256 bytes.");
+            ex.Message.ShouldStartWith("Length must be <= 256 bytes.");
         }
     }
 }
