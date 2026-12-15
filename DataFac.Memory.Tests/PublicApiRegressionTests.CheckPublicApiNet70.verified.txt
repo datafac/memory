@@ -517,6 +517,12 @@
         public static long ReadFromSpan(System.ReadOnlySpan<byte> source) { }
         public static void WriteToSpan(System.Span<byte> target, in long input) { }
     }
+    public sealed class Codec_Octets_NE : DataFac.Memory.ISpanCodec<DataFac.Memory.Octets?>
+    {
+        public Codec_Octets_NE() { }
+        public static DataFac.Memory.Octets? ReadFromSpan(System.ReadOnlySpan<byte> source) { }
+        public static void WriteToSpan(System.Span<byte> target, in DataFac.Memory.Octets? value) { }
+    }
     public sealed class Codec_PairOfInt16_BE : DataFac.Memory.ISpanCodec<DataFac.Memory.PairOfInt16>
     {
         public Codec_PairOfInt16_BE() { }
@@ -698,7 +704,7 @@
         public static DataFac.Memory.Octets Empty { get; }
         public System.ReadOnlyMemory<byte> AsMemory() { }
         public DataFac.Memory.Octets Compact() { }
-        public void CopyTo(System.Span<byte> target) { }
+        public int CopyTo(System.Span<byte> target) { }
         public bool Equals(DataFac.Memory.Octets? other) { }
         public override bool Equals(object? obj) { }
         public System.Collections.Generic.IEnumerator<byte> GetEnumerator() { }

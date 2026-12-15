@@ -81,7 +81,8 @@ namespace DataFac.Memory.Tests
         public void CopyTo_Empty()
         {
             Span<byte> target = stackalloc byte[0];
-            Octets.Empty.CopyTo(target);
+            int bytesWritten = Octets.Empty.CopyTo(target);
+            bytesWritten.ShouldBe(0);
         }
 
         [Fact]
@@ -95,7 +96,8 @@ namespace DataFac.Memory.Tests
             var octets = Octets.Combine(octets1, octets2, octets3, octets4, octets5);
 
             Span<byte> target = stackalloc byte[10];
-            octets.CopyTo(target);
+            int bytesWritten = octets.CopyTo(target);
+            bytesWritten.ShouldBe(10);
 
             target.SequenceEqual(new byte[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 });
         }

@@ -222,13 +222,13 @@ public sealed class Octets : IEquatable<Octets>, IEnumerable<byte>
     /// Copies the contents of the buffers to a target span.
     /// </summary>
     /// <param name="target">The span that receives the copied bytes.</param>
-    public void CopyTo(Span<byte> target)
+    public int CopyTo(Span<byte> target)
     {
-        if (_buffers.Length == 0) return;
+        if (_buffers.Length == 0) return 0;
         if (_buffers.Length == 1)
         {
             _buffers[0].Span.CopyTo(target);
-            return;
+            return this.Length;
         }
 
         int position = 0;
@@ -237,6 +237,8 @@ public sealed class Octets : IEquatable<Octets>, IEnumerable<byte>
             buffer.Span.CopyTo(target.Slice(position));
             position += buffer.Length;
         }
+
+        return this.Length;
     }
 
     /// <summary>
