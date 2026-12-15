@@ -64,7 +64,11 @@ namespace DataFac.Memory.Tests
                 ex = e;
             }
             ex.ShouldNotBeNull();
+#if NET5_0_OR_GREATER
+            ex.Message.ShouldStartWith("The output byte buffer is too small to contain the encoded data");
+#else
             ex.Message.ShouldStartWith("Encoded value must be <= 254 bytes.");
+#endif
         }
 
         [Theory]

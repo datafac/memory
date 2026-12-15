@@ -58,8 +58,8 @@ public sealed class Codec_String_NE : ISpanCodec<String?>
         else
         {
 #if NET5_0_OR_GREATER
-            int length = Encoding.UTF8.GetBytes(value, target.Slice(1));
-            if (length > MaxEncodeSize) ThrowEncodedTooLargeException(nameof(value));
+            int writableLength = (target.Length - 1) > MaxEncodeSize ? MaxEncodeSize : target.Length - 1;
+            int length = Encoding.UTF8.GetBytes(value, target.Slice(1, writableLength));
             target[0] = (byte)(length + 1);
 #else
             byte[] bytes = Encoding.UTF8.GetBytes(value);
