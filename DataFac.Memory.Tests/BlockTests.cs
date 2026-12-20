@@ -54,6 +54,15 @@ namespace DataFac.Memory.Tests
         }
 
         [Fact]
+        public void CopyBlockB000()
+        {
+            BlockB000 orig = default;
+            orig.IsEmpty.ShouldBeTrue();
+            var copy = CopyAndCompare(orig, 0);
+            copy.IsEmpty.ShouldBeTrue();
+        }
+
+        [Fact]
         public void CopyBlockB001()
         {
             BlockB001 orig = default;
