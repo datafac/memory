@@ -12,7 +12,10 @@ namespace DataFac.Memory;
 public struct BlockB512 : IMemBlock, IEquatable<BlockB512>
 {
     private const int Size = 512;
-
+#if NET5_0_OR_GREATER
+    /// <inheritdoc/>
+    public static int BlockTypeSize() => Size;
+#endif
     public int BlockSize => Size;
 
     [FieldOffset(0)]

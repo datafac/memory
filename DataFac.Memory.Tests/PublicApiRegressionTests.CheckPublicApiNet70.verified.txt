@@ -58,6 +58,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockB001 left, DataFac.Memory.BlockB001 right) { }
         public static bool operator ==(DataFac.Memory.BlockB001 left, DataFac.Memory.BlockB001 right) { }
     }
@@ -82,6 +83,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockB002 left, DataFac.Memory.BlockB002 right) { }
         public static bool operator ==(DataFac.Memory.BlockB002 left, DataFac.Memory.BlockB002 right) { }
     }
@@ -111,6 +113,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockB004 left, DataFac.Memory.BlockB004 right) { }
         public static bool operator ==(DataFac.Memory.BlockB004 left, DataFac.Memory.BlockB004 right) { }
     }
@@ -143,6 +146,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockB008 left, DataFac.Memory.BlockB008 right) { }
         public static bool operator ==(DataFac.Memory.BlockB008 left, DataFac.Memory.BlockB008 right) { }
     }
@@ -177,6 +181,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockB016 left, DataFac.Memory.BlockB016 right) { }
         public static bool operator ==(DataFac.Memory.BlockB016 left, DataFac.Memory.BlockB016 right) { }
     }
@@ -198,6 +203,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockB032 left, DataFac.Memory.BlockB032 right) { }
         public static bool operator ==(DataFac.Memory.BlockB032 left, DataFac.Memory.BlockB032 right) { }
     }
@@ -227,6 +233,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockB064 left, DataFac.Memory.BlockB064 right) { }
         public static bool operator ==(DataFac.Memory.BlockB064 left, DataFac.Memory.BlockB064 right) { }
     }
@@ -248,6 +255,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockB128 left, DataFac.Memory.BlockB128 right) { }
         public static bool operator ==(DataFac.Memory.BlockB128 left, DataFac.Memory.BlockB128 right) { }
     }
@@ -269,6 +277,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockB256 left, DataFac.Memory.BlockB256 right) { }
         public static bool operator ==(DataFac.Memory.BlockB256 left, DataFac.Memory.BlockB256 right) { }
     }
@@ -290,6 +299,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockB512 left, DataFac.Memory.BlockB512 right) { }
         public static bool operator ==(DataFac.Memory.BlockB512 left, DataFac.Memory.BlockB512 right) { }
     }
@@ -311,6 +321,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockK001 left, DataFac.Memory.BlockK001 right) { }
         public static bool operator ==(DataFac.Memory.BlockK001 left, DataFac.Memory.BlockK001 right) { }
     }
@@ -332,6 +343,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockK002 left, DataFac.Memory.BlockK002 right) { }
         public static bool operator ==(DataFac.Memory.BlockK002 left, DataFac.Memory.BlockK002 right) { }
     }
@@ -353,6 +365,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockK004 left, DataFac.Memory.BlockK004 right) { }
         public static bool operator ==(DataFac.Memory.BlockK004 left, DataFac.Memory.BlockK004 right) { }
     }
@@ -374,6 +387,7 @@
         public bool TryWrite(System.Span<byte> target) { }
         public void WriteTo(System.Span<byte> target) { }
         public void WriteTo(int start, int length, System.Span<byte> target) { }
+        public static int BlockTypeSize() { }
         public static bool operator !=(DataFac.Memory.BlockK008 left, DataFac.Memory.BlockK008 right) { }
         public static bool operator ==(DataFac.Memory.BlockK008 left, DataFac.Memory.BlockK008 right) { }
     }
@@ -686,6 +700,7 @@
         bool TryWrite(System.Span<byte> target);
         void WriteTo(System.Span<byte> target);
         void WriteTo(int start, int length, System.Span<byte> target);
+        int BlockTypeSize();
     }
     public interface ISpanCodec<TField>
     {

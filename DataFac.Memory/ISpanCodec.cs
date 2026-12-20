@@ -10,7 +10,7 @@ namespace DataFac.Memory;
 public interface ISpanCodec<TField>
 #pragma warning restore CA1040 // Avoid empty interfaces
 {
-#if NET7_0_OR_GREATER
+#if NET5_0_OR_GREATER
     /// <summary>
     /// Reads a value of the given type from the read-only span of byte.
     /// </summary>
